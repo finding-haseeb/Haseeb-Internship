@@ -1,0 +1,102 @@
+{
+  "records": [
+    {
+      "RoleLocation": "South India",
+      "Stamp": "FDWorker2",
+      "ReleaseVersion": "7.2026.22.6+7fcc43f.release_2026w22",
+      "VmSku": "Standard_DS5_V2",
+      "time": "2026-07-08T14:29:52.4909196Z",
+      "resourceId": "/SUBSCRIPTIONS/3D96D7BC-5B3B-4074-B583-A4A42AED9994/RESOURCEGROUPS/AIML-RG/PROVIDERS/MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/SIDDHARTH_TEST01",
+      "operationName": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/DELETE",
+      "category": "Administrative",
+      "resultType": "Start",
+      "resultSignature": "Started.",
+      "durationMs": "0",
+      "callerIpAddress": "136.226.254.81",
+      "correlationId": "2d7706f0-c204-47c4-9c1a-2bd787ddf037",
+      "identity": {
+        "authorization": {
+          "scope": "/subscriptions/3d96d7bc-5b3b-4074-b583-a4a42aed9994/resourcegroups/AIML-RG/providers/Microsoft.ManagedIdentity/userAssignedIdentities/Siddharth_Test01",
+          "action": "Microsoft.ManagedIdentity/userAssignedIdentities/delete",
+          "evidence": {
+            "role": "Contributor",
+            "roleAssignmentScope": "/subscriptions/3d96d7bc-5b3b-4074-b583-a4a42aed9994",
+            "roleAssignmentId": "f934d5bd02a84a7eaed56efc98b4fa6f",
+            "roleDefinitionId": "b24988ac618042a0ab8820f7382dd24c",
+            "principalId": "60f7df5e4df04de5be6eb73bcc3bedd7",
+            "principalType": "User"
+          }
+        },
+        "claims": {
+          "aud": "https://management.core.windows.net/",
+          "iss": "https://sts.windows.net/98f13429-d038-4e5e-85d8-846c6a963288/",
+          "name": "Siddharth Pukale",
+          "http://schemas.microsoft.com/identity/claims/objectidentifier": "60f7df5e-4df0-4de5-be6e-b73bcc3be5d5",
+          "xms_edov": "true",
+          "xms_ftd": "cQfgNTnF90dQ-jFAGw79AHDDpcuwjMH8N03sdyvdDnEBa29yZWFJ|ZW50cmFsLWRzbXM",
+          "xms_idrel": "5 30",
+          "xms_sub_fct": "3 14",
+          "xms_tcdt": "1515996369"
+        }
+      },
+      "level": "Information",
+      "properties": {
+        "eventCategory": "Administrative",
+        "entity": "/subscriptions/3d96d7bc-5b3b-4074-b583-a4a42aed9994/resourcegroups/AIML-RG/providers/Microsoft.ManagedIdentity/userAssignedIdentities/Siddharth_Test01",
+        "message": "Microsoft.ManagedIdentity/userAssignedIdentities/delete",
+        "hierarchy": "98f13429-d038-4e5e-85d8-846c6a963288/JIO-PLAFORMS-LIMITED/Landing-Zones-Non-Prod/Telco-NonProd/3d96d7bc-5b3b-4074-b583-a4a42aed9994"
+      },
+      "tenantId": "98f13429-d038-4e5e-85d8-846c6a963288"
+    },
+    {
+      "RoleLocation": "South India",
+      "Stamp": "FDWorker2",
+      "ReleaseVersion": "7.2026.22.6+7fcc43f.release_2026w22",
+      "VmSku": "Standard_DS5_V2",
+      "time": "2026-07-08T14:29:57.8503810Z",
+      "resourceId": "/SUBSCRIPTIONS/3D96D7BC-5B3B-4074-B583-A4A42AED9994/RESOURCEGROUPS/AIML-RG/PROVIDERS/MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/SIDDHARTH_TEST01",
+      "operationName": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/DELETE",
+      "category": "Administrative",
+      "resultType": "Success",
+      "resultSignature": "Succeeded.OK",
+      "durationMs": "5365",
+      "callerIpAddress": "136.226.254.81",
+      "correlationId": "2d7706f0-c204-47c4-9c1a-2bd787ddf037",
+      "identity": {
+        "authorization": {
+          "scope": "/subscriptions/3d96d7bc-5b3b-4074-b583-a4a42aed9994/resourcegroups/AIML-RG/providers/Microsoft.ManagedIdentity/userAssignedIdentities/Siddharth_Test01",
+          "action": "Microsoft.ManagedIdentity/userAssignedIdentities/delete",
+          "evidence": {
+            "role": "Contributor",
+            "roleAssignmentScope": "/subscriptions/3d96d7bc-5b3b-4074-b583-a4a42aed9994",
+            "roleAssignmentId": "f934d5bd02a84a7eaed56efc98b4fa6f",
+            "roleDefinitionId": "b24988ac618042a0ab8820f7382dd24c",
+            "principalId": "60f7df5e4df04de5be6eb73bcc3bedd7",
+            "principalType": "User"
+          }
+        },
+        "claims": {
+          "aud": "https://management.core.windows.net/",
+          "iss": "https://sts.windows.net/98f13429-d038-4e5e-85d8-846c6a963288/",
+          "name": "Siddharth Pukale",
+          "http://schemas.microsoft.com/identity/claims/objectidentifier": "60f7df5e-4df0-4de5-be6e-b73bcc3be5d5",
+          "xms_edov": "true",
+          "xms_ftd": "cQfgNTnF90dQ-jFAGw79AHDDpcuwjMH8N03sdyvdDnEBa29yZWFJ|ZW50cmFsLWRzbXM",
+          "xms_idrel": "5 30",
+          "xms_sub_fct": "3 14",
+          "xms_tcdt": "1515996369"
+        }
+      },
+      "level": "Information",
+      "properties": {
+        "statusCode": "OK",
+        "serviceRequestId": null,
+        "eventCategory": "Administrative",
+        "entity": "/subscriptions/3d96d7bc-5b3b-4074-b583-a4a42aed9994/resourcegroups/AIML-RG/providers/Microsoft.ManagedIdentity/userAssignedIdentities/Siddharth_Test01",
+        "message": "Microsoft.ManagedIdentity/userAssignedIdentities/delete",
+        "hierarchy": "98f13429-d038-4e5e-85d8-846c6a963288/JIO-PLAFORMS-LIMITED/Landing-Zones-Non-Prod/Telco-NonProd/3d96d7bc-5b3b-4074-b583-a4a42aed9994"
+      },
+      "tenantId": "98f13429-d038-4e5e-85d8-846c6a963288"
+    }
+  ]
+}

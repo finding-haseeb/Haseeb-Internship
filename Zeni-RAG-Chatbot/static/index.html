@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeni - Ollama RAG Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10A10 10 0 0 0 12 2Z"></path><path d="M12 6v12"></path><path d="M8 10h8"></path><path d="M8 14h8"></path></svg>
+                    <span>Zeni</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                    <!-- Sun Icon -->
+                    <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                    <!-- Moon Icon -->
+                    <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                </button>
+            </div>
+
+            <!-- Configuration Options -->
+            <div class="sidebar-section">
+                <h3 class="section-title">Model Settings</h3>
+                <div class="form-group">
+                    <label for="modelSelect">Ollama Model</label>
+                    <select id="modelSelect" class="form-control">
+                        <option value="" disabled selected>Loading models...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modeSelect">Chat Mode</label>
+                    <div class="mode-toggle-group">
+                        <button class="mode-btn active" id="modeChat" data-mode="chat">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            Direct Chat
+                        </button>
+                        <button class="mode-btn" id="modeRag" data-mode="rag">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            RAG Mode
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Knowledge Base RAG Upload -->
+            <div class="sidebar-section rag-only-section hidden" id="ragSection">
+                <h3 class="section-title">Knowledge Base</h3>
+                
+                <!-- Drag and Drop Zone -->
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="fileInput" accept=".pdf,.txt,.md,.json,.csv" style="display:none">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <p class="upload-text">Drag files here or <span>browse</span></p>
+                    <span class="upload-subtext">PDF, TXT, MD up to 20MB</span>
+                </div>
+
+                <!-- Upload Progress -->
+                <div class="upload-progress-container hidden" id="uploadProgressContainer">
+                    <div class="file-info">
+                        <span class="file-name" id="uploadFileName">filename.pdf</span>
+                        <span class="file-status" id="uploadFileStatus">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="uploadProgressBarFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Document List -->
+                <div class="documents-list-container">
+                    <h4>Indexed Documents (<span id="docCount">0</span>)</h4>
+                    <div class="documents-list" id="documentsList">
+                        <div class="empty-docs-message">No documents uploaded yet. Upload PDFs or text files to start.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="ollama-status flex items-center">
+                    <span class="status-indicator online" id="statusIndicator"></span>
+                    <span class="status-text" id="statusText">Checking Ollama...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="chat-workspace">
+            <!-- Top Nav -->
+            <header class="workspace-header">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="header-info">
+                    <h2 id="headerTitle">Direct Chat Mode</h2>
+                    <p id="headerSubtitle">Conversing with LLM directly</p>
+                </div>
+                <button class="clear-btn" id="clearChatBtn" title="Clear Conversation">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                    <span>Clear</span>
+                </button>
+            </header>
+
+            <!-- Chat Message Feed -->
+            <div class="message-feed" id="messageFeed">
+                <div class="welcome-container" id="welcomeContainer">
+                    <h1 class="welcome-title">Ask Zeni anything</h1>
+                    <p class="welcome-desc">Select chat mode, configure your local models, and interact in real-time. In RAG mode, you can query documents directly.</p>
+                    
+                    <div class="feature-cards">
+                        <div class="feature-card">
+                            <div class="card-icon">🚀</div>
+                            <h3>Fast Local Inference</h3>
+                            <p>Powered entirely by your local Ollama instance for extreme privacy and speed.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="card-icon">📚</div>
+                            <h3>RAG Capability</h3>
+                            <p>Upload PDFs, extract text, and ask questions bounded by document knowledge.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="card-icon">⚡</div>
+                            <h3>SSE Streaming</h3>
+                            <p>Watch responses generate word-by-word with high-fidelity server-sent streams.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <footer class="input-panel">
+                <div class="rag-file-selector-container hidden" id="ragFileSelectorContainer">
+                    <label for="ragFileSelect">Search Target:</label>
+                    <select id="ragFileSelect" class="file-select-dropdown">
+                        <option value="">All Uploaded Files</option>
+                    </select>
+                </div>
+                <div class="input-container">
+                    <textarea 
+                        id="chatInput" 
+                        placeholder="Type a message..." 
+                        rows="1" 
+                        maxlength="4000"
+                    ></textarea>
+                    <button class="stop-btn hidden" id="stopBtn" title="Stop Generation">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect></svg>
+                    </button>
+                    <button class="send-btn" id="sendBtn" disabled title="Send Message">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span>Ollama local endpoint: <a href="http://localhost:11434" target="_blank">http://localhost:11434</a></span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Alert Modal / Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

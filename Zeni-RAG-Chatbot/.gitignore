@@ -1,0 +1,25 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project database and uploaded documents
+data/uploads/*
+!data/uploads/.gitkeep
+data/vector_store.json
+
+# Local agent artifacts (scratch/logs)
+.agents/
+scratch/
+*.log

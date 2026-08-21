@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogNER & RAG Intelligence System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css?v=1.2">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i data-lucide="shield-alert" class="brand-icon"></i>
+                <div class="brand-text">
+                    <h1>LogNER</h1>
+                    <span>RAG Intelligence</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button class="nav-item" data-tab="ner-explorer">
+                    <i data-lucide="table"></i> NER Explorer
+                </button>
+                <button class="nav-item" data-tab="rag-chat">
+                    <i data-lucide="message-square-code"></i> RAG AI Agent
+                </button>
+                <button class="nav-item" data-tab="upload">
+                    <i data-lucide="upload-cloud"></i> Upload Logs
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator-card">
+                    <div class="status-header">
+                        <span class="pulse-indicator online" id="ollama-status-dot"></span>
+                        <span class="status-label">Ollama Engine</span>
+                    </div>
+                    <div class="status-model-select">
+                        <label for="global-model">Active LLM</label>
+                        <select id="global-model">
+                            <option value="llama3.2">llama3.2 (Default)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="header-bar">
+                <div class="header-title">
+                    <h2 id="page-title">Analytics Dashboard</h2>
+                    <p id="page-subtitle">Real-time statistics & extracted security insights</p>
+                </div>
+                <div class="document-selector-container">
+                    <i data-lucide="file-json"></i>
+                    <select id="active-document-filter">
+                        <option value="">All Log Files</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <section id="tab-dashboard" class="tab-pane active">
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon purple"><i data-lucide="database"></i></div>
+                        <div class="metric-info">
+                            <h3>Total Logs</h3>
+                            <span id="metric-total-logs" class="metric-value">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon green"><i data-lucide="check-circle-2"></i></div>
+                        <div class="metric-info">
+                            <h3>Success Rate</h3>
+                            <span id="metric-success-rate" class="metric-value">0%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon blue"><i data-lucide="fingerprint"></i></div>
+                        <div class="metric-info">
+                            <h3>Unique Users</h3>
+                            <span id="metric-unique-users" class="metric-value">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon pink"><i data-lucide="globe"></i></div>
+                        <div class="metric-info">
+                            <h3>Source IPs</h3>
+                            <span id="metric-source-ips" class="metric-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-card large">
+                        <div class="chart-header">
+                            <h4>Log Timeline Distribution</h4>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-timeline"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Status Types</h4>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-status"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Severity Levels</h4>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-severity"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card large">
+                        <div class="chart-header">
+                            <h4>Top Operations</h4>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-operations"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Security Insights & Anomalies Panel (College Student Feature) -->
+                    <div class="chart-card" style="grid-column: span 6; max-height: 400px; overflow-y: auto;">
+                        <div class="chart-header">
+                            <h4 style="color: var(--secondary-color); display: flex; align-items: center; gap: 8px;">
+                                <i data-lucide="shield-alert"></i> Security Insights & Unique Log Anomalies
+                            </h4>
+                        </div>
+                        <div class="insights-list" id="insights-list">
+                            <div class="empty-state">Scanning log database for unique insights...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NER Explorer Tab -->
+            <section id="tab-ner-explorer" class="tab-pane">
+                <div class="explorer-container">
+                    <!-- Filters bar -->
+                    <div class="filter-bar">
+                        <div class="search-input">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="ner-search"
+                                placeholder="Search operations, resources, IPs, users...">
+                        </div>
+                        <div class="dropdown-filters">
+                            <select id="filter-severity">
+                                <option value="">All Severities</option>
+                                <option value="Information">Information</option>
+                                <option value="Warning">Warning</option>
+                                <option value="Error">Error</option>
+                            </select>
+                            <select id="filter-status">
+                                <option value="">All Statuses</option>
+                                <option value="Success">Success</option>
+                                <option value="Failed">Failed</option>
+                                <option value="Start">Start</option>
+                            </select>
+                            <button id="reset-filters-btn" class="btn btn-secondary">
+                                <i data-lucide="refresh-cw"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Log Table -->
+                    <div class="table-card">
+                        <div class="table-wrapper">
+                            <table class="ner-table" id="ner-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Severity</th>
+                                        <th>Operation</th>
+                                        <th>IP Address</th>
+                                        <th>Resource Name</th>
+                                        <th>User Principal</th>
+                                        <th>Status</th>
+                                        <th>Alerts & Anomalies</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ner-table-body">
+                                    <tr>
+                                        <td colspan="9" class="empty-state">Loading entity database...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RAG Chat Tab -->
+            <section id="tab-rag-chat" class="tab-pane">
+                <div class="chat-layout">
+                    <!-- Preset prompt list -->
+                    <div class="chat-sidebar">
+                        <h4>Suggested Prompts</h4>
+                        <div class="presets-list">
+                            <button class="preset-btn" data-query="Which IP address initiated the delete operations?">
+                                <i data-lucide="help-circle"></i> Which IP address initiated the delete operations?
+                            </button>
+                            <button class="preset-btn" data-query="What resource was deleted and when?">
+                                <i data-lucide="help-circle"></i> What resource was deleted and when?
+                            </button>
+                            <button class="preset-btn" data-query="Are there any warnings or errors inside the logs?">
+                                <i data-lucide="help-circle"></i> Are there any warnings or errors inside the logs?
+                            </button>
+                            <button class="preset-btn"
+                                data-query="List all administrative actions performed by user Siddharth Pukale.">
+                                <i data-lucide="help-circle"></i> List all actions by user Siddharth.
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat box -->
+                    <div class="chat-main">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message system">
+                                <div class="message-content">
+                                    <p>Hello! I am your security log analysis assistant. Ask me questions about the
+                                        uploaded log files, and I will search the records, retrieve relevant data, and
+                                        formulate a precise response using RAG.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat input -->
+                        <div class="chat-input-container">
+                            <input type="text" id="chat-input"
+                                placeholder="Ask a question about the logs (e.g. 'What operations failed?')...">
+                            <button id="chat-send-btn" class="btn btn-primary">
+                                <span>Send</span> <i data-lucide="send"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Tab -->
+            <section id="tab-upload" class="tab-pane">
+                <div class="upload-container">
+                    <div class="upload-box" id="drop-zone">
+                        <i data-lucide="upload-cloud" class="upload-icon"></i>
+                        <h3>Drag & drop your log files here</h3>
+                        <p>Supports <span>.json</span>, <span>.log</span>, and <span>.txt</span> files</p>
+                        <input type="file" id="file-input" accept=".json,.log,.txt" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">
+                            Browse Files
+                        </button>
+                    </div>
+
+                    <div class="upload-settings">
+                        <h4>Extraction Config</h4>
+                        <div class="form-group">
+                            <label for="extraction-model">Extraction LLM</label>
+                            <select id="extraction-model">
+                                <option value="llama3.2">llama3.2 (Fast)</option>
+                            </select>
+                            <span class="help-text">Using a local LLM ensures that your logs never leave this
+                                system.</span>
+                        </div>
+                    </div>
+
+                    <div class="active-uploads" id="active-uploads-container" style="display: none;">
+                        <h4>Document Upload Status</h4>
+                        <div class="upload-progress-card">
+                            <div class="progress-info">
+                                <span class="filename" id="progress-filename">system_audit.json</span>
+                                <span class="percentage" id="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                            </div>
+                            <span class="status-text" id="progress-status">Parsing and generating embeddings...</span>
+                        </div>
+                    </div>
+
+                    <div class="document-list-section">
+                        <h4>Indexed Document Indexes</h4>
+                        <div class="document-table-wrapper">
+                            <table class="document-table">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Records Found</th>
+                                        <th>Date Uploaded</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="document-list-body">
+                                    <tr>
+                                        <td colspan="4" class="empty-state">No files uploaded yet.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Sliding Details Drawer -->
+    <div class="details-drawer" id="details-drawer">
+        <div class="drawer-header">
+            <h3>Log Record Details</h3>
+            <button class="close-drawer-btn" id="close-drawer-btn">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="drawer-content">
+            <div class="drawer-section">
+                <h4>Extracted Named Entities</h4>
+                <div class="entity-cards-grid" id="drawer-entity-grid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+            <div class="drawer-section">
+                <h4>Raw Log Record</h4>
+                <pre class="raw-log-block"><code id="drawer-raw-log"></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="js/app.js?v=1.3"></script>
+</body>
+
+</html>
